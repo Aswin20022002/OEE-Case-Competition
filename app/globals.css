@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  background: #161b21;
+}
+
+body {
+  @apply bg-base text-ink font-body antialiased;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(95, 206, 234, 0.08), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(240, 173, 78, 0.07), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(240, 173, 78, 0.3);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3c4550 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #3c4550;
+  border-radius: 4px;
+}
+
+.bg-scan {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.num-tab {
+  font-variant-numeric: tabular-nums;
+}
+
+.clip-corner {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
